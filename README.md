@@ -63,22 +63,3 @@ get_best_move(board, K) -> (move, value, tree, nodes_expanded)
 git clone https://github.com/<your-username>/Connect4-AI-Agent.git
 cd Connect4-AI-Agent
 
-# install dependencies
-pip install -r requirements.txt
-
-# run the game
-streamlit run app.py
-```
-
-**Run the tests:**
-
-```bash
-python -m pytest tests/
-```
-
-**Run the benchmarks:**
-
-```bash
-python benchmarks/run_benchmarks.py
-```
-
