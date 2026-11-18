@@ -1,5 +1,5 @@
 """
-algorithms/minimax.py  (owner: Member 1)
+algorithms/minimax.py  
 
 Minimax without pruning.
 Level order: MAX -> MIN -> MAX ...

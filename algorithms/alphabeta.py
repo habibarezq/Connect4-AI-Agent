@@ -1,5 +1,5 @@
 """
-algorithms/alphabeta.py  (owner: Member 2)
+algorithms/alphabeta.py 
 
 Minimax with alpha-beta pruning.
 Level order: MAX -> MIN -> MAX ... (cut branches when alpha >= beta)

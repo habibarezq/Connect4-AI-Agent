@@ -1,5 +1,5 @@
 """
-algorithms/expectiminimax.py  (owner: Member 3)
+algorithms/expectiminimax.py  
 
 Expectiminimax.
 Level order: MAX -> CHANCE -> MIN -> CHANCE ... (confirm order with TA)
