@@ -28,7 +28,7 @@ connect4-ai/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
-├── app.py                      # entry point
+├── main.py                      # entry point
 ├── core/
 │   ├── board.py                # board, moves, connected-fours counting
 │   ├── node.py                 # tree node (move, type, value, children)
