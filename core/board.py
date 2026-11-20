@@ -57,7 +57,7 @@ class Board:
         if self.is_column_full(col):
             raise ValueError(f"Column {col} is full")
         for i in range(self.rows-1,-1,-1):
-            if self.grid[i][col] is EMPTY:
+            if self.grid[i][col] == EMPTY:
                 self.grid[i][col]=player
                 return i
 

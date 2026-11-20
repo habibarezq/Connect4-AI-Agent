@@ -8,7 +8,7 @@ and a single GUI tree view work for everything.
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import List, NamedTuple, Optional
-
+from core.board import Board
 
 class NodeType(Enum):
     MAX = "MAX"        # computer's turn
@@ -18,8 +18,14 @@ class NodeType(Enum):
 
 @dataclass
 class Node:
-    ## parameters for each node
-    ...
+    type: NodeType                   # MAX / MIN / CHANCE
+    board: Board                     # position at this node
+    value: float = 0.0               # heuristic at leaves, backed-up value elsewhere
+    move: Optional[int] = None       # column played to REACH this node (None at root)
+    is_leaf: bool = False            # True if cut off by depth or full board
+    is_terminal: bool = False  # True only when the board is full
+    pruned: bool = False             # True for a branch skipped by alpha-beta
+    children: List["Node"] = field(default_factory=list)
 
 
 class SearchResult(NamedTuple):
