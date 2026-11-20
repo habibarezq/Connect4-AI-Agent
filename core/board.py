@@ -25,6 +25,7 @@ DEFAULT_COLS = 7
 
 DIRECTIONS = ((0, 1), (1, 0), (1, 1), (1, -1))
 
+_WINDOWS = {}
 
 class Board:
     def __init__(self, rows: int = DEFAULT_ROWS, cols: int = DEFAULT_COLS):
@@ -92,3 +93,16 @@ class Board:
         lines = [" ".join(SYMBOLS[cell] for cell in row) for row in self.grid]
         header = " ".join(str(c % 10) for c in range(self.cols))
         return "\n".join(lines + [header])
+    
+def get_windows(rows, cols):
+    key = (rows, cols)
+    if key not in _WINDOWS:
+        wins = []
+        for r in range(rows):
+            for c in range(cols):
+                for dr, dc in DIRECTIONS:
+                    er, ec = r + 3*dr, c + 3*dc
+                    if 0 <= er < rows and 0 <= ec < cols:
+                        wins.append(tuple((r + i*dr, c + i*dc) for i in range(4)))
+        _WINDOWS[key] = wins
+    return _WINDOWS[key]

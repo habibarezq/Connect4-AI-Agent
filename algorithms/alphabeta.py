@@ -27,7 +27,7 @@ def _maximize(board:Board,depth:int,alpha,beta,stats) -> tuple[int | None, float
         value = board.utility()
         is_terminal=True
     elif depth == 0:
-        value = evaluate(board)
+        value = evaluate(board,AI) # ai is to move to at this leaf
     else:
         value = None
     if value is not None:
@@ -63,8 +63,8 @@ def _minimize(board:Board,depth:int,alpha,beta,stats) -> tuple[int | None, float
     if board.is_full():
         value = board.utility()
         is_terminal=True
-    elif depth == 0:
-        value = evaluate(board)
+    elif depth == 0 : #human is to move at this leaf
+        value = evaluate(board,HUMAN)
     else:
         value = None
     if value is not None:
