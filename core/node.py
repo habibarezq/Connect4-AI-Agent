@@ -25,6 +25,8 @@ class Node:
     is_leaf: bool = False            # True if cut off by depth or full board
     is_terminal: bool = False  # True only when the board is full
     pruned: bool = False             # True for a branch skipped by alpha-beta
+    prob: Optional[float] = None     # expectiminimax only: probability of the edge
+                                     # from a CHANCE parent to this node
     children: List["Node"] = field(default_factory=list)
 
 
