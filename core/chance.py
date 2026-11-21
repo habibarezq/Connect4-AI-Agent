@@ -2,10 +2,6 @@
 core/chance.py
 
 SINGLE source of truth for the "where does the disc really land" rule.
-Used by:
-  - algorithms/expecti_minimax.py  (to build the CHANCE nodes)
-  - core/game_state.py             (sample_landing_column, the real game)
-so the AI's model of the world and the real game can never disagree.
 
 Rule (from the assignment):
   - chosen column            : 0.6

@@ -1,23 +1,6 @@
 """
 algorithms/expecti_minimax.py
  
-Expectiminimax with a depth cutoff K.
- 
-Level order (one "ply" = MAX/MIN decision + the chance event after it):
- 
-    MAX (AI picks a column)
-      -> CHANCE (disc may slip left/right: 0.2 / 0.6 / 0.2)
-           -> MIN (human picks a column)
-                -> CHANCE
-                     -> MAX ...
- 
-Value rules
-    MAX    = max  of its CHANCE children
-    MIN    = min  of its CHANCE children
-    CHANCE = sum( probability * value of the resulting state )
-    Terminal (board full) -> Board.utility()      (AI fours - human fours)
-    Depth cutoff (K moves) -> heuristic.evaluate() (AI perspective)
- 
 Depth counting: like minimax/alphabeta, `depth` counts DOWN from K to 0 and
 only MAX/MIN levels consume it. Chance nodes are free, so K=2 means
 "AI move, human move, then evaluate".

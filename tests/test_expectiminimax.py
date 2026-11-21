@@ -1,8 +1,7 @@
 """
-Member 3 tests (expectiminimax + tree printer). Same PASS/FAIL style as
-tests/board_test.py. Run from the project root:
+Run from the project root:
 
-    python -m tests.test_expectiminimax        (or PYTHONPATH=. python tests/test_expectiminimax.py)
+    python -m tests.test_expectiminimax        
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

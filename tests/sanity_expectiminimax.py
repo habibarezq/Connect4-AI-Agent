@@ -1,5 +1,4 @@
 """
-Does expectiminimax actually WORK? (not just "is the tree consistent")
 Run from the project root:   python -m tests.sanity_expectiminimax
 """
 import os, sys, random
