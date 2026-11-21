@@ -11,7 +11,7 @@ Conventions (agree on these before coding):
     (horizontal, vertical, both diagonals). Overlapping windows each count.
 """
 
-from typing import List, Optional
+from typing import List
 
 EMPTY = 0
 HUMAN = 1
@@ -40,53 +40,39 @@ class Board:
         duplicate.grid = [row.copy() for row in self.grid]
         return duplicate
 
-    def is_column_full(self,c):
-        if self.grid[0][c] ==EMPTY:
-            return False
-        return True
+    def is_column_full(self, col: int) -> bool:
+        if not 0 <= col < self.cols:
+            raise ValueError(f"Column {col} is outside the board")
+        return self.grid[0][col] != EMPTY
     
     def valid_moves(self) -> List[int]:
         """Return the list of columns that are not full."""
-        valid_cols=[]
-        for j in range(self.cols):
-            if not self.is_column_full(j):
-                valid_cols.append(j)
-        return valid_cols
+        return [col for col in range(self.cols) if not self.is_column_full(col)]
 
-    def drop(self, col: int, player: int) -> Optional[int]:
+    def drop(self, col: int, player: int) -> int:
         """Drop `player`'s disc into `col`. Return the row where it landed."""
         if self.is_column_full(col):
             raise ValueError(f"Column {col} is full")
-        for i in range(self.rows-1,-1,-1):
-            if self.grid[i][col] == EMPTY:
-                self.grid[i][col]=player
-                return i
+        for row in range(self.rows - 1, -1, -1):
+            if self.grid[row][col] == EMPTY:
+                self.grid[row][col] = player
+                return row
+        raise ValueError(f"Column {col} is full")
 
     def is_full(self) -> bool:
-        """True when no empty cell remains (the only terminal state)."""
-        for j in range(self.cols):
-            if not self.is_column_full(j):
-                return False
-        return True
+        """True when no empty cell remains."""
+        return all(self.is_column_full(col) for col in range(self.cols))
     
     def count_fours(self, player: int) -> int:
         """Number of connected-fours currently owned by `player`."""
-        count=0
-        for i in range(self.rows-1,-1,-1):
-            for j in range(self.cols):
-                for dr , dc in DIRECTIONS:
-                    end=(i+3*dr,j+3*dc)
-                    if not (0 <= end[0] < self.rows and 0 <= end[1] < self.cols):
-                        continue
-                    for k in range(4):
-                        if self.grid[i+k*dr][j+k*dc]!=player:
-                            break
-                    else:
-                        count+=1
-        return count
+        return sum(
+            all(self.grid[row][col] == player for row, col in window)
+            for window in get_windows(self.rows, self.cols)
+        )
+
     def utility(self) -> int:
-        """Terminal value: AI fours - human fours."""
-        return self.count_fours(AI)-self.count_fours(HUMAN)
+        """Score difference: AI fours minus human fours."""
+        return self.count_fours(AI) - self.count_fours(HUMAN)
 
     def __str__(self) -> str:
         """Readable text version of the board (useful for tree printing)."""
