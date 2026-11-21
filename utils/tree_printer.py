@@ -1,25 +1,6 @@
 """
 utils/tree_printer.py
  
-Readable console printing of the search tree (graded). Works for ALL three
-algorithms: MAX / MIN / CHANCE nodes, heuristic values at the leaves, PRUNED
-branches (alpha-beta), and a marker on the best child at every MAX/MIN node.
- 
-Pure ASCII on purpose: box-drawing characters break on some Windows consoles.
-Uses the shared core.node.Node: type, move, value, is_leaf, is_terminal,
-pruned, prob, children.
- 
-Example (expectiminimax, K=1, top of the tree):
- 
-MAX  ROOT  value=0.05
-|-- CHANCE  AI drops col 0  EV=0.00
-|   |-- MIN  [p=0.60] lands col 0  h=0.00 (heuristic)
-|   `-- MIN  [p=0.40] lands col 1  h=0.00 (heuristic)
-|-- CHANCE  AI drops col 3  EV=0.05  <-- best
-|   |-- MIN  [p=0.20] lands col 2  h=0.00 (heuristic)
-|   |-- MIN  [p=0.60] lands col 3  h=0.09 (heuristic)
-|   `-- MIN  [p=0.20] lands col 4  h=0.00 (heuristic)
-...
 """
  
 import sys

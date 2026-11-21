@@ -1,10 +1,8 @@
 """
 algorithms/expecti_minimax.py
- 
-Depth counting: like minimax/alphabeta, `depth` counts DOWN from K to 0 and
-only MAX/MIN levels consume it. Chance nodes are free, so K=2 means
-"AI move, human move, then evaluate".
-No alpha-beta here: a chance node's value needs ALL its children.
+
+expectiminimax search with CHANCE nodes for the "where does the disc really land" rule.
+level order: MAX -> CHANCE -> MIN -> CHANCE -> MAX ...
  
 Conventions shared with algorithms/alphabeta.py:
   - Node.move = column played to REACH the node. For a CHANCE node that is
