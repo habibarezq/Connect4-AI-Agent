@@ -12,6 +12,7 @@ A Human vs. Computer Connect 4 game where the computer plays using **Minimax**, 
 - Depth limit **K** chosen before the game starts
 - The game runs until the board is full. The player with the most connected fours wins.
 - Minimax tree printed to the console every AI turn, with heuristic values at the leaves
+- Draw the latest AI search tree in a scrollable GUI window
 - Per-move statistics: time taken and nodes expanded
 
 ## Game Rules
@@ -42,6 +43,7 @@ connect4-ai/
 │   ├── game_screen.py          # board and click-to-play
 │   ├── start_screen.py         # algorithm, K, board size
 │   ├── side_panel.py           # scores, stats, end screen
+│   └── tree_view.py            # graphical search-tree window
 ├── utils/
 │   └── tree_printer.py         # console tree printer
 └── tests/
@@ -62,7 +64,8 @@ Use Python 3.10 or newer with Tkinter. From the repository root, run:
 python main.py
 ```
 
-Choose an algorithm, depth K, board dimensions, and disc color. Click a column to play. The terminal prints the complete tree on each computer turn. Start with a small K when testing console output because the tree grows quickly.
+After the computer's first move, click **View search tree** in the side panel to see a graphical, scrollable tree with colored nodes and connecting branches. Choose a visible depth in the tree window; the display is capped at 2,000 nodes to keep large searches responsive. The terminal continues to print the complete tree on each computer turn.
+
 
 ## Final report
 

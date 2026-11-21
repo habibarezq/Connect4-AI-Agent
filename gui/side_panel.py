@@ -12,7 +12,7 @@ def result_text(state):
 
 
 class SidePanel(ttk.Frame):
-    def __init__(self, parent, state, human_color, new_game):
+    def __init__(self, parent, state, human_color, new_game, view_tree):
         super().__init__(parent, padding=(18, 0))
         self.state = state
         ttk.Label(self, text=state.algorithm.value, font=("Segoe UI", 11, "bold")).pack(anchor="w")
@@ -28,8 +28,10 @@ class SidePanel(ttk.Frame):
         self.status.pack(anchor="w", pady=(18, 8))
         self.stats = ttk.Label(self, wraplength=185)
         self.stats.pack(anchor="w")
+        self.tree_button = ttk.Button(self, text="View search tree", command=view_tree)
+        self.tree_button.pack(anchor="w", pady=(18, 0))
         self.restart = ttk.Button(self, text="New game", command=new_game)
-        self.restart.pack(anchor="w", pady=18)
+        self.restart.pack(anchor="w", pady=10)
         self.refresh()
 
     def refresh(self, message=None):
@@ -40,6 +42,7 @@ class SidePanel(ttk.Frame):
             message = result_text(state)
         turn = "Your turn" if state.current_player == HUMAN else "Computer thinking…"
         self.status.configure(text=message or turn)
+        self.tree_button.state(["!disabled"] if state.last_tree is not None else ["disabled"])
         if state.last_time_sec is not None:
             self.stats.configure(text=(
                 f"Last AI move\n{state.last_time_sec:.3f} s · {state.last_nodes_expanded:,} nodes"

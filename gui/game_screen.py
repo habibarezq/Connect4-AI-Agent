@@ -10,6 +10,7 @@ from algorithms import alphabeta, expecti_minimax, minimax
 from core.board import AI, EMPTY, HUMAN
 from core.game_state import Algorithm
 from gui.side_panel import SidePanel, result_text
+from gui.tree_view import TreeView
 from utils.tree_printer import print_tree
 
 
@@ -48,8 +49,9 @@ class GameScreen(ttk.Frame):
         self.geometry = (0, 0, 1)
         self.output = Queue()
         self.callback = None
+        self.tree_window = None
 
-        self.panel = SidePanel(self, state, human_color, new_game)
+        self.panel = SidePanel(self, state, human_color, new_game, self.show_tree)
         self.panel.pack(side="right", fill="y", pady=24)
         self.canvas = tk.Canvas(self, bg="#101c2c", highlightthickness=0, width=1, height=1)
         self.canvas.pack(side="left", fill="both", expand=True)
@@ -60,6 +62,21 @@ class GameScreen(ttk.Frame):
         if self.callback is not None:
             self.after_cancel(self.callback)
         super().destroy()
+
+    def show_tree(self):
+        tree = self.state.last_tree
+        if tree is None:
+            return
+        if self.tree_window is not None and self.tree_window.winfo_exists():
+            self.tree_window.set_tree(tree, self.state.algorithm.value)
+            self.tree_window.lift()
+            return
+        self.tree_window = TreeView(
+            self, tree, self.state.algorithm.value, on_close=self.close_tree
+        )
+
+    def close_tree(self):
+        self.tree_window = None
 
     def draw(self):
         canvas, board = self.canvas, self.board
@@ -183,4 +200,6 @@ class GameScreen(ttk.Frame):
         self.state.last_time_sec = elapsed
         self.state.last_nodes_expanded = result.nodes_expanded
         self.state.last_tree = result.tree
+        if self.tree_window is not None and self.tree_window.winfo_exists():
+            self.tree_window.set_tree(result.tree, self.state.algorithm.value)
         self.play(result.move)
