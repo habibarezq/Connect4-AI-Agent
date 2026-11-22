@@ -10,7 +10,7 @@ in "four-units" so it is consistent with Board.utility().
 """
 from core.board import Board, EMPTY, HUMAN, AI, get_windows
 
-FEATURE_NAMES = ("four", "three", "two", "center", "playable", "tempo")
+FEATURE_NAMES = ("four", "three", "two", "center", "playable", "to_move")
 
 DEFAULT_WEIGHTS = {
     "four": 1.0,      # banked fours (matches utility scale)
@@ -18,7 +18,7 @@ DEFAULT_WEIGHTS = {
     "two": 0.22,      # open two
     "center":  0.09,   # per disc in the center column
     "playable": -0.38, # extra for a three whose empty cell is playable now
-    "tempo": 0.55,    # extra for a playable three owned by the side to move
+    "to_move": 0.55,    # extra for a playable three owned by the side to move
 }
 
 def _playable(grid, r, c):
@@ -52,13 +52,13 @@ def features(board: Board, to_move=None) -> dict:
             if empty_cell is not None and _playable(grid, *empty_cell):
                 f["playable"] += 1
                 if to_move == AI:
-                    f["tempo"] += 1
+                    f["to_move"] += 1
         elif h == 3:
             f["three"] -= 1
             if empty_cell is not None and _playable(grid, *empty_cell):
                 f["playable"] -= 1
                 if to_move == HUMAN:
-                    f["tempo"] -= 1
+                    f["to_move"] -= 1
         elif a == 2:
             f["two"] += 1
         elif h == 2:
